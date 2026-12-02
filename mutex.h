@@ -14,6 +14,10 @@ typedef struct{
     atomic_int state;
 } mutex_t;
 
+static inline void mutex_init(mutex_t *mutex){
+    atomic_init(&mutex->state, MUTEX_UNLOCKED);
+}
+
 static bool mutex_trylock(mutex_t *mutex){
     // 先看是否有所可以用
     int state = load(&mutex->state, relaxed);

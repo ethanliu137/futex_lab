@@ -35,3 +35,8 @@ static inline void cond_wait(cond_t *cond, mutex_t *mutex){
     mutex_lock(mutex);
     fetch_or(&mutex->state, MUTEX_SLEEPING, relaxed);
 }
+
+static inline void cond_broadcast(cond_t *cond){
+    fetch_add(&cond->seq, 1, relaxed);
+    futex_wake(&cond->seq, INT_MAX);
+}
