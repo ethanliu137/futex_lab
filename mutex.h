@@ -1,6 +1,8 @@
+#pragma once
 #include <stdbool.h>
 #include <stdatomic.h>
 #include "atomic.h"
+#include "futex.h"
 
 enum{
     MUTEX_UNLOCKED = 0,

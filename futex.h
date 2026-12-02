@@ -9,5 +9,5 @@ static inline void futex_wait(atomic_int *addr, int val){
 }
 
 static inline void futex_wake(atomic_int *addr, int n){
-    syscall(SYS_futex, addr, FUTEX_WAIT_PRIVATE, n, NULL, NULL, 0);
+    syscall(SYS_futex, addr, FUTEX_WAKE_PRIVATE, n, NULL, NULL, 0);
 }
