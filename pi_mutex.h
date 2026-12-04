@@ -23,12 +23,12 @@ static bool mutex_trylock_pi(pi_mutex_t *mutex){
     pid_t tid = get_tid();
 
     if(comp_exchange(&mutex->owner, &zero, tid, acquire, relaxed)){
-        return false;
+        return true;
     }
 
     thread_fence(&mutex->owner, acquire);
 
-    return true;
+    return false;
 }
 
 static inline void mutex_lock_pi(pi_mutex_t *mutex){
