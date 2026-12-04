@@ -32,7 +32,7 @@ static bool mutex_trylock(mutex_t *mutex){
         return false;
     }
 
-    // 搶到 lock，證我 critical section 的讀寫不會被提前到搶到鎖之前
+    // 搶到 lock，保證我 critical section 的讀寫不會被提前到搶到鎖之前
     thread_fence(&mutex->state, acquire);
     return true;
 }
